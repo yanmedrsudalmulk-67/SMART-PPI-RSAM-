@@ -30,7 +30,7 @@ export interface IcraChecklistItem {
   checked: boolean;
 }
 
-export type PrePostAnswer = 'YA' | 'TIDAK' | '';
+export type PrePostAnswer = 'YA' | 'TIDAK' | 'N/A' | '';
 export type IntraAnswer = 'YA' | 'TIDAK' | 'N/A' | '';
 
 export interface IcraChecklistSignoff {
@@ -980,7 +980,7 @@ export function normalizePreChecklist(
       if (!saved) return defItem;
       return {
         ...defItem,
-        answer: (saved.answer === 'YA' || saved.answer === 'TIDAK' ? saved.answer : '') as PrePostAnswer,
+        answer: (saved.answer === 'YA' || saved.answer === 'TIDAK' || saved.answer === 'N/A' ? saved.answer : '') as PrePostAnswer,
         tanggal: saved.tanggal || '',
         keterangan: saved.keterangan ?? saved.tanggal ?? '',
       };
@@ -1359,7 +1359,7 @@ export function normalizePostChecklist(
       if (!saved) return defItem;
       return {
         ...defItem,
-        answer: (saved.answer === 'YA' || saved.answer === 'TIDAK' ? saved.answer : '') as PrePostAnswer,
+        answer: (saved.answer === 'YA' || saved.answer === 'TIDAK' || saved.answer === 'N/A' ? saved.answer : '') as PrePostAnswer,
         tanggal: saved.tanggal || '',
         keterangan: saved.keterangan ?? saved.tanggal ?? '',
       };

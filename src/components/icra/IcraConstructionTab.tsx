@@ -731,7 +731,7 @@ export default function IcraConstructionTab() {
             className="relative overflow-hidden group px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs font-black uppercase tracking-wider flex items-center justify-center shadow-[-3px_-3px_10px_rgba(255,255,255,0.2),6px_8px_20px_rgba(0,0,0,0.6),inset_0_1.5px_2px_rgba(255,255,255,0.5),inset_0_-2px_3px_rgba(0,0,0,0.35)] active:scale-95 transition-all cursor-pointer"
           >
             <div className="absolute top-0 inset-x-4 h-[1px] bg-white/40 pointer-events-none rounded-t-full" />
-            <span className="text-slate-950 font-black">Ajukan ICRA Konstruksi Baru</span>
+            <span className="text-slate-950 font-black">Ajukan ICRA Konstruksi/Renovasi Baru</span>
           </button>
         </div>
       </div>
@@ -740,7 +740,7 @@ export default function IcraConstructionTab() {
       {loading ? (
         <div className="rounded-[28px] bg-[#141634] border border-indigo-900/40 p-12 flex flex-col items-center justify-center text-slate-400 gap-3 shadow-xl">
           <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
-          <p className="text-sm font-semibold">Memuat proyek ICRA Konstruksi...</p>
+          <p className="text-sm font-semibold">Memuat proyek ICRA Konstruksi/Renovasi...</p>
         </div>
       ) : filteredProjects.length === 0 ? (
         <div className="rounded-[32px] bg-gradient-to-b from-[#181a3d] to-[#111228] border border-[#2b2d56] p-8 sm:p-12 text-center space-y-4 shadow-xl">
@@ -752,7 +752,7 @@ export default function IcraConstructionTab() {
               Belum Ada Proyek Renovasi / Konstruksi Tercatat
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto mt-1">
-              Setiap pekerjaan renovasi, perbaikan plafon, pengecatan, atau pembongkaran bangunan di RSUD Al-Mulk wajib melalui kajian ICRA Konstruksi dan diterbitkan Surat Izin Kerja PPI (Kelas I–IV).
+              Setiap pekerjaan renovasi, perbaikan plafon, pengecatan, atau pembongkaran bangunan di RSUD Al-Mulk wajib melalui kajian ICRA Konstruksi/Renovasi dan diterbitkan Surat Izin Kerja PPI (Kelas I–IV).
             </p>
           </div>
           <button
@@ -761,7 +761,7 @@ export default function IcraConstructionTab() {
             className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-black uppercase tracking-wider inline-flex items-center gap-2 shadow-lg cursor-pointer"
           >
             <Plus className="w-4 h-4 text-slate-950" />
-            <span>Buat Pengajuan ICRA Konstruksi Pertama</span>
+            <span>Buat Pengajuan ICRA Konstruksi/Renovasi Pertama</span>
           </button>
         </div>
       ) : (
@@ -905,9 +905,9 @@ export default function IcraConstructionTab() {
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-black uppercase tracking-wide text-white">
-                      {editingProject ? 'Edit Pengkajian ICRA Konstruksi' : 'Pengkajian Baru ICRA Konstruksi & Izin Kerja PPI'}
+                      {editingProject ? 'Edit Pengkajian ICRA Konstruksi/Renovasi' : 'Pengkajian Baru ICRA Konstruksi/Renovasi & Izin Kerja PPI'}
                     </h3>
-                    <p className="text-[11px] text-slate-400">Formulir Pengkajian Risiko & Pengendalian Infeksi Konstruksi</p>
+                    <p className="text-[11px] text-slate-400">Formulir Pengkajian Risiko & Pengendalian Infeksi Konstruksi/Renovasi</p>
                   </div>
                 </div>
                 <button

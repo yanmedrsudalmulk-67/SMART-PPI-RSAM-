@@ -136,7 +136,7 @@ export default function IcraMonitoringModal({
         .update({ pre_checklist: preForm })
         .eq('id', project.id);
       if (error) throw error;
-      showToast('Formulir Ceklist Pra Konstruksi berhasil disimpan & terintegrasi ke Laporan ICRA!');
+      showToast('Formulir Ceklist Pra Konstruksi/Renovasi berhasil disimpan & terintegrasi ke Laporan ICRA!');
       await onSaved();
     } catch (err: any) {
       showToast(`Gagal menyimpan Ceklist Pra: ${err.message}`, 'error');
@@ -194,7 +194,7 @@ export default function IcraMonitoringModal({
 
       const { error } = await supabase.from('icra_konstruksi_monitoring').insert([row]);
       if (error) throw error;
-      showToast('Formulir Pemantauan Intra Konstruksi berhasil disimpan!');
+      showToast('Formulir Pemantauan Intra Konstruksi/Renovasi berhasil disimpan!');
       setIntraMeta((m) => ({
         ...m,
         temuan_lapangan: '',
@@ -259,7 +259,7 @@ export default function IcraMonitoringModal({
         .eq('id', project.id);
       if (error) throw error;
 
-      showToast('Formulir Ceklist Post Konstruksi berhasil disimpan & terintegrasi ke Laporan ICRA!');
+      showToast('Formulir Ceklist Post Konstruksi/Renovasi berhasil disimpan & terintegrasi ke Laporan ICRA!');
       await onSaved();
     } catch (err: any) {
       showToast(`Gagal menyimpan Ceklist Post: ${err.message}`, 'error');
@@ -287,7 +287,7 @@ export default function IcraMonitoringModal({
             </div>
             <div className="min-w-0">
               <h3 className="text-sm sm:text-base font-black uppercase tracking-wide text-white truncate">
-                Formulir Monitoring ICRA Konstruksi (Pra, Intra &amp; Post)
+                Formulir Monitoring ICRA Konstruksi/Renovasi (Pra, Intra &amp; Post)
               </h3>
               <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs">
                 <span className="text-cyan-300 font-bold truncate max-w-md">{project.nama_proyek}</span>
@@ -320,7 +320,7 @@ export default function IcraMonitoringModal({
               }`}
             >
               <FileCheck className="w-4 h-4 shrink-0" />
-              <span className="truncate">1. Pra Konstruksi</span>
+              <span className="truncate">1. Pra Konstruksi/Renovasi</span>
               {isPreSaved && (
                 <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-300" title="Sudah Tersimpan" />
               )}
@@ -336,7 +336,7 @@ export default function IcraMonitoringModal({
               }`}
             >
               <HardHat className="w-4 h-4 shrink-0" />
-              <span className="truncate">2. Intra Konstruksi ({projectLogs.length})</span>
+              <span className="truncate">2. Intra Konstruksi/Renovasi ({projectLogs.length})</span>
             </button>
 
             <button
@@ -349,7 +349,7 @@ export default function IcraMonitoringModal({
               }`}
             >
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span className="truncate">3. Post Konstruksi</span>
+              <span className="truncate">3. Post Konstruksi/Renovasi</span>
               {isPostSaved && (
                 <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-white" title="Sudah Tersimpan" />
               )}
@@ -369,7 +369,7 @@ export default function IcraMonitoringModal({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-300">
-                      Formulir Pre Renovasi / Pra Konstruksi (Kelas Kewaspadaan {kelas})
+                      Formulir Pra Konstruksi/Renovasi (Kelas Kewaspadaan {kelas})
                     </h4>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       Format standar pengkajian prakonstruksi RSUD Al-Mulk — otomatis dilampirkan setelah Foto Dokumentasi pada Laporan ICRA.
@@ -408,7 +408,7 @@ export default function IcraMonitoringModal({
                 </div>
               </div>
 
-              {/* Checklist Table: KEGIATAN | YA | TIDAK | TANGGAL */}
+              {/* Checklist Table: KEGIATAN | YA | TIDAK | N/A | KETERANGAN */}
               <div className="overflow-x-auto rounded-2xl border border-indigo-800/60 bg-[#0d0f27]">
                 <table className="w-full border-collapse text-xs">
                   <thead>
@@ -416,8 +416,9 @@ export default function IcraMonitoringModal({
                       <th className="border-b border-r border-indigo-800/60 py-3 px-3 text-left min-w-[300px]">
                         KEGIATAN
                       </th>
-                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-16">YA</th>
-                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-20">TIDAK</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-14">YA</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-16">TIDAK</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-14">N/A</th>
                       <th className="border-b border-indigo-800/60 py-3 px-3 text-left w-44">KETERANGAN</th>
                     </tr>
                   </thead>
@@ -431,26 +432,24 @@ export default function IcraMonitoringModal({
                             <td className="border-b border-r border-indigo-900/50 py-2.5 px-3 font-bold text-white">
                               {sec.title}
                             </td>
-                            <td className="border-b border-r border-indigo-900/50 py-2 px-2 text-center">
-                              <input
-                                type="radio"
-                                name={`pre-${item.id}`}
-                                checked={item.answer === 'YA'}
-                                onChange={() => updatePreItem(item.id, { answer: 'YA' })}
-                                onClick={() => item.answer === 'YA' && updatePreItem(item.id, { answer: '' })}
-                                className="w-4 h-4 accent-cyan-400 cursor-pointer"
-                              />
-                            </td>
-                            <td className="border-b border-r border-indigo-900/50 py-2 px-2 text-center">
-                              <input
-                                type="radio"
-                                name={`pre-${item.id}`}
-                                checked={item.answer === 'TIDAK'}
-                                onChange={() => updatePreItem(item.id, { answer: 'TIDAK' })}
-                                onClick={() => item.answer === 'TIDAK' && updatePreItem(item.id, { answer: '' })}
-                                className="w-4 h-4 accent-rose-400 cursor-pointer"
-                              />
-                            </td>
+                            {(['YA', 'TIDAK', 'N/A'] as PrePostAnswer[]).map((opt) => (
+                              <td key={opt} className="border-b border-r border-indigo-900/50 py-2 px-2 text-center">
+                                <input
+                                  type="radio"
+                                  name={`pre-${item.id}`}
+                                  checked={item.answer === opt}
+                                  onChange={() => updatePreItem(item.id, { answer: opt })}
+                                  onClick={() => item.answer === opt && updatePreItem(item.id, { answer: '' })}
+                                  className={`w-4 h-4 cursor-pointer ${
+                                    opt === 'YA'
+                                      ? 'accent-cyan-400'
+                                      : opt === 'TIDAK'
+                                      ? 'accent-rose-400'
+                                      : 'accent-slate-400'
+                                  }`}
+                                />
+                              </td>
+                            ))}
                             <td className="border-b border-indigo-900/50 py-1.5 px-2">
                               <input
                                 type="text"
@@ -467,7 +466,7 @@ export default function IcraMonitoringModal({
                       return (
                         <React.Fragment key={sec.section}>
                           <tr className="bg-[#181c45]">
-                            <td colSpan={4} className="border-b border-indigo-800/60 py-2.5 px-3 font-black text-cyan-200">
+                            <td colSpan={5} className="border-b border-indigo-800/60 py-2.5 px-3 font-black text-cyan-200">
                               <div>{sec.title}</div>
                               {sec.subtitle && (
                                 <div className="text-[11px] font-medium text-slate-300 mt-0.5">{sec.subtitle}</div>
@@ -480,26 +479,24 @@ export default function IcraMonitoringModal({
                                 <span className="font-bold text-indigo-300 mr-1.5">{item.number}</span>
                                 <span>{item.label}</span>
                               </td>
-                              <td className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
-                                <input
-                                  type="radio"
-                                  name={`pre-${item.id}`}
-                                  checked={item.answer === 'YA'}
-                                  onChange={() => updatePreItem(item.id, { answer: 'YA' })}
-                                  onClick={() => item.answer === 'YA' && updatePreItem(item.id, { answer: '' })}
-                                  className="w-4 h-4 accent-cyan-400 cursor-pointer"
-                                />
-                              </td>
-                              <td className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
-                                <input
-                                  type="radio"
-                                  name={`pre-${item.id}`}
-                                  checked={item.answer === 'TIDAK'}
-                                  onChange={() => updatePreItem(item.id, { answer: 'TIDAK' })}
-                                  onClick={() => item.answer === 'TIDAK' && updatePreItem(item.id, { answer: '' })}
-                                  className="w-4 h-4 accent-rose-400 cursor-pointer"
-                                />
-                              </td>
+                              {(['YA', 'TIDAK', 'N/A'] as PrePostAnswer[]).map((opt) => (
+                                <td key={opt} className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
+                                  <input
+                                    type="radio"
+                                    name={`pre-${item.id}`}
+                                    checked={item.answer === opt}
+                                    onChange={() => updatePreItem(item.id, { answer: opt })}
+                                    onClick={() => item.answer === opt && updatePreItem(item.id, { answer: '' })}
+                                    className={`w-4 h-4 cursor-pointer ${
+                                      opt === 'YA'
+                                        ? 'accent-cyan-400'
+                                        : opt === 'TIDAK'
+                                        ? 'accent-rose-400'
+                                        : 'accent-slate-400'
+                                    }`}
+                                  />
+                                </td>
+                              ))}
                               <td className="border-b border-indigo-900/40 py-1.5 px-2">
                                 <input
                                   type="text"
@@ -521,7 +518,7 @@ export default function IcraMonitoringModal({
               {/* 5-Party Verification Block matching Page 16 of PDF */}
               <div className="rounded-2xl bg-[#0d0f27] border border-indigo-800/60 p-4 space-y-3">
                 <h5 className="text-xs font-black uppercase tracking-wider text-indigo-300">
-                  Pengesahan Tim Survei Pra Konstruksi (5 Pihak)
+                  Pengesahan Tim Survei Pra Konstruksi/Renovasi (5 Pihak)
                 </h5>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   {[
@@ -571,7 +568,7 @@ export default function IcraMonitoringModal({
                   className="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                  <span>Simpan Formulir Pra Konstruksi</span>
+                  <span>Simpan Formulir Pra Konstruksi/Renovasi</span>
                 </button>
               </div>
             </form>
@@ -760,7 +757,7 @@ export default function IcraMonitoringModal({
 
                 <div className="bg-[#141738] rounded-xl p-3 border border-indigo-900/40">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
-                    Foto Dokumentasi Intra Konstruksi (Otomatis Masuk ke Bagian Intra Laporan ICRA)
+                    Foto Dokumentasi Intra Konstruksi/Renovasi (Otomatis Masuk ke Bagian Intra Laporan ICRA)
                   </p>
                   <DocumentationUploader images={monPhotos} setImages={setMonPhotos} maxImages={6} columns={2} hideTitle />
                 </div>
@@ -892,7 +889,7 @@ export default function IcraMonitoringModal({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-300">
-                      Formulir Post Renovasi / Pasca Konstruksi (Kelas Kewaspadaan {kelas})
+                      Formulir Post / Pasca Konstruksi/Renovasi (Kelas Kewaspadaan {kelas})
                     </h4>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       Format standar pengkajian pascakonstruksi RSUD Al-Mulk — otomatis dilampirkan di bagian akhir Laporan ICRA.
@@ -931,7 +928,7 @@ export default function IcraMonitoringModal({
                 </div>
               </div>
 
-              {/* Checklist Table: KEGIATAN | YA | TIDAK | KETERANGAN */}
+              {/* Checklist Table: KEGIATAN | YA | TIDAK | N/A | KETERANGAN */}
               <div className="overflow-x-auto rounded-2xl border border-indigo-800/60 bg-[#0d0f27]">
                 <table className="w-full border-collapse text-xs">
                   <thead>
@@ -939,8 +936,9 @@ export default function IcraMonitoringModal({
                       <th className="border-b border-r border-indigo-800/60 py-3 px-3 text-left min-w-[300px]">
                         KEGIATAN
                       </th>
-                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-16">YA</th>
-                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-20">TIDAK</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-14">YA</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-16">TIDAK</th>
+                      <th className="border-b border-r border-indigo-800/60 py-3 px-2 text-center w-14">N/A</th>
                       <th className="border-b border-indigo-800/60 py-3 px-3 text-left w-44">KETERANGAN</th>
                     </tr>
                   </thead>
@@ -950,7 +948,7 @@ export default function IcraMonitoringModal({
                       return (
                         <React.Fragment key={sec.section}>
                           <tr className="bg-[#181c45]">
-                            <td colSpan={4} className="border-b border-indigo-800/60 py-2.5 px-3 font-black text-emerald-300">
+                            <td colSpan={5} className="border-b border-indigo-800/60 py-2.5 px-3 font-black text-emerald-300">
                               {sec.title}
                             </td>
                           </tr>
@@ -969,26 +967,24 @@ export default function IcraMonitoringModal({
                                   </ul>
                                 )}
                               </td>
-                              <td className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
-                                <input
-                                  type="radio"
-                                  name={`post-${item.id}`}
-                                  checked={item.answer === 'YA'}
-                                  onChange={() => updatePostItem(item.id, { answer: 'YA' })}
-                                  onClick={() => item.answer === 'YA' && updatePostItem(item.id, { answer: '' })}
-                                  className="w-4 h-4 accent-emerald-400 cursor-pointer"
-                                />
-                              </td>
-                              <td className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
-                                <input
-                                  type="radio"
-                                  name={`post-${item.id}`}
-                                  checked={item.answer === 'TIDAK'}
-                                  onChange={() => updatePostItem(item.id, { answer: 'TIDAK' })}
-                                  onClick={() => item.answer === 'TIDAK' && updatePostItem(item.id, { answer: '' })}
-                                  className="w-4 h-4 accent-rose-400 cursor-pointer"
-                                />
-                              </td>
+                              {(['YA', 'TIDAK', 'N/A'] as PrePostAnswer[]).map((opt) => (
+                                <td key={opt} className="border-b border-r border-indigo-900/40 py-2 px-2 text-center">
+                                  <input
+                                    type="radio"
+                                    name={`post-${item.id}`}
+                                    checked={item.answer === opt}
+                                    onChange={() => updatePostItem(item.id, { answer: opt })}
+                                    onClick={() => item.answer === opt && updatePostItem(item.id, { answer: '' })}
+                                    className={`w-4 h-4 cursor-pointer ${
+                                      opt === 'YA'
+                                        ? 'accent-emerald-400'
+                                        : opt === 'TIDAK'
+                                        ? 'accent-rose-400'
+                                        : 'accent-slate-400'
+                                    }`}
+                                  />
+                                </td>
+                              ))}
                               <td className="border-b border-indigo-900/40 py-1.5 px-2">
                                 <input
                                   type="text"
@@ -1011,7 +1007,7 @@ export default function IcraMonitoringModal({
               <div className="rounded-2xl bg-[#0d0f27] border border-emerald-500/30 p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-black uppercase tracking-wider text-emerald-300">
-                    Foto Dokumentasi Post Renovasi / Terminal Cleaning (Otomatis Masuk Laporan ICRA)
+                    Foto Dokumentasi Post Konstruksi/Renovasi &amp; Terminal Cleaning (Otomatis Masuk Laporan ICRA)
                   </p>
                   <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
                     <input
@@ -1029,7 +1025,7 @@ export default function IcraMonitoringModal({
               {/* 5-Party Verification Block matching Page 20 of PDF */}
               <div className="rounded-2xl bg-[#0d0f27] border border-indigo-800/60 p-4 space-y-3">
                 <h5 className="text-xs font-black uppercase tracking-wider text-indigo-300">
-                  Pengesahan Tim Evaluasi Post Konstruksi (5 Pihak)
+                  Pengesahan Tim Evaluasi Post Konstruksi/Renovasi (5 Pihak)
                 </h5>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   {[
@@ -1079,7 +1075,7 @@ export default function IcraMonitoringModal({
                   className="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                  <span>Simpan Formulir Post Konstruksi</span>
+                  <span>Simpan Formulir Post Konstruksi/Renovasi</span>
                 </button>
               </div>
             </form>

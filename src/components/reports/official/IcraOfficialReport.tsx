@@ -1399,16 +1399,19 @@ export default function IcraOfficialReport({
         <table className="w-full table-fixed border-collapse -mt-[1px] text-[12pt] leading-[1.5] text-black font-normal" style={BASE_TEXT_STYLE}>
           <thead>
             <tr className="bg-gray-100 text-center">
-              <th className="border border-black py-1.5 px-2.5 w-[53%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-2.5 w-[48%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 KEGIATAN
               </th>
-              <th className="border border-black py-1.5 px-1 w-[8%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[7%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 YA
               </th>
-              <th className="border border-black py-1.5 px-1 w-[11%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[10%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 TIDAK
               </th>
-              <th className="border border-black py-1.5 px-2 w-[28%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[8%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+                N/A
+              </th>
+              <th className="border border-black py-1.5 px-2 w-[27%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 KETERANGAN
               </th>
             </tr>
@@ -1432,19 +1435,22 @@ export default function IcraOfficialReport({
               <tbody>
                 <tr>
                   <td
-                    className="border border-black py-1.5 px-2.5 w-[53%] align-top text-left font-bold"
+                    className="border border-black py-1.5 px-2.5 w-[48%] align-top text-left font-bold"
                     style={{ ...BASE_TEXT_STYLE, fontWeight: 700, textAlign: 'left' }}
                   >
                     {renderAutoHangingTitle(sec.title, true, BASE_TEXT_STYLE)}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[7%] text-center align-middle font-normal">
                     {item.answer === 'YA' ? '✓' : ''}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[11%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[10%] text-center align-middle font-normal">
                     {item.answer === 'TIDAK' ? '✓' : ''}
                   </td>
+                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                    {item.answer === 'N/A' ? '✓' : ''}
+                  </td>
                   <td
-                    className="border border-black py-1.5 px-2 w-[28%] text-left align-top text-[11pt] font-normal"
+                    className="border border-black py-1.5 px-2 w-[27%] text-left align-top text-[11pt] font-normal"
                     style={{ ...BASE_TEXT_STYLE, fontSize: '11pt', textAlign: 'left' }}
                   >
                     {item.keterangan ?? item.tanggal ?? ''}
@@ -1468,26 +1474,28 @@ export default function IcraOfficialReport({
             <tbody>
               <tr>
                 <td
-                  className="border border-black py-1.5 px-2.5 w-[53%] text-left font-bold"
+                  className="border border-black py-1.5 px-2.5 w-[48%] text-left font-bold"
                   style={{ ...BASE_TEXT_STYLE, fontWeight: 700, textAlign: 'left' }}
                 >
                   {renderAutoHangingTitle(sec.title, true, BASE_TEXT_STYLE)}
                 </td>
+                <td className="border border-black py-1.5 px-1 w-[7%]" />
+                <td className="border border-black py-1.5 px-1 w-[10%]" />
                 <td className="border border-black py-1.5 px-1 w-[8%]" />
-                <td className="border border-black py-1.5 px-1 w-[11%]" />
-                <td className="border border-black py-1.5 px-2 w-[28%]" />
+                <td className="border border-black py-1.5 px-2 w-[27%]" />
               </tr>
               {sec.subtitle && (
                 <tr>
                   <td
-                    className="border border-black py-1.5 px-2.5 pl-8 w-[53%] text-left font-normal"
+                    className="border border-black py-1.5 px-2.5 pl-8 w-[48%] text-left font-normal"
                     style={{ ...BASE_TEXT_STYLE, textAlign: 'left' }}
                   >
                     {sec.subtitle}
                   </td>
+                  <td className="border border-black py-1.5 px-1 w-[7%]" />
+                  <td className="border border-black py-1.5 px-1 w-[10%]" />
                   <td className="border border-black py-1.5 px-1 w-[8%]" />
-                  <td className="border border-black py-1.5 px-1 w-[11%]" />
-                  <td className="border border-black py-1.5 px-2 w-[28%]" />
+                  <td className="border border-black py-1.5 px-2 w-[27%]" />
                 </tr>
               )}
             </tbody>
@@ -1506,21 +1514,24 @@ export default function IcraOfficialReport({
               <tbody>
                 <tr>
                   <td
-                    className="border border-black py-1.5 px-2.5 pl-6 w-[53%] align-top text-left font-normal"
+                    className="border border-black py-1.5 px-2.5 pl-6 w-[48%] align-top text-left font-normal"
                     style={{ ...BASE_TEXT_STYLE, textAlign: 'left' }}
                   >
                     {item.number
                       ? renderHangingItem(item.number, item.label, false, BASE_TEXT_STYLE)
                       : item.label}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[7%] text-center align-middle font-normal">
                     {item.answer === 'YA' ? '✓' : ''}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[11%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[10%] text-center align-middle font-normal">
                     {item.answer === 'TIDAK' ? '✓' : ''}
                   </td>
+                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                    {item.answer === 'N/A' ? '✓' : ''}
+                  </td>
                   <td
-                    className="border border-black py-1.5 px-2 w-[28%] text-left align-top text-[11pt] font-normal"
+                    className="border border-black py-1.5 px-2 w-[27%] text-left align-top text-[11pt] font-normal"
                     style={{ ...BASE_TEXT_STYLE, fontSize: '11pt', textAlign: 'left' }}
                   >
                     {item.keterangan ?? item.tanggal ?? ''}
@@ -1791,16 +1802,19 @@ export default function IcraOfficialReport({
         <table className="w-full table-fixed border-collapse -mt-[1px] text-[12pt] leading-[1.5] text-black font-normal" style={BASE_TEXT_STYLE}>
           <thead>
             <tr className="bg-gray-100 text-center">
-              <th className="border border-black py-1.5 px-2.5 w-[53%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-2.5 w-[48%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 KEGIATAN
               </th>
-              <th className="border border-black py-1.5 px-1 w-[8%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[7%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 YA
               </th>
-              <th className="border border-black py-1.5 px-1 w-[11%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[10%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 TIDAK
               </th>
-              <th className="border border-black py-1.5 px-2 w-[28%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+              <th className="border border-black py-1.5 px-1 w-[8%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
+                N/A
+              </th>
+              <th className="border border-black py-1.5 px-2 w-[27%] font-bold" style={{ ...BASE_TEXT_STYLE, fontWeight: 700 }}>
                 KETERANGAN
               </th>
             </tr>
@@ -1823,14 +1837,15 @@ export default function IcraOfficialReport({
             <tbody>
               <tr>
                 <td
-                  className="border border-black py-1.5 px-2.5 w-[53%] text-left font-bold"
+                  className="border border-black py-1.5 px-2.5 w-[48%] text-left font-bold"
                   style={{ ...BASE_TEXT_STYLE, fontWeight: 700, textAlign: 'left' }}
                 >
                   {renderAutoHangingTitle(sec.title, true, BASE_TEXT_STYLE)}
                 </td>
+                <td className="border border-black py-1.5 px-1 w-[7%]" />
+                <td className="border border-black py-1.5 px-1 w-[10%]" />
                 <td className="border border-black py-1.5 px-1 w-[8%]" />
-                <td className="border border-black py-1.5 px-1 w-[11%]" />
-                <td className="border border-black py-1.5 px-2 w-[28%]" />
+                <td className="border border-black py-1.5 px-2 w-[27%]" />
               </tr>
             </tbody>
           </table>
@@ -1860,21 +1875,24 @@ export default function IcraOfficialReport({
               <tbody>
                 <tr>
                   <td
-                    className="border border-black py-1.5 px-2.5 pl-6 w-[53%] align-top text-left font-normal"
+                    className="border border-black py-1.5 px-2.5 pl-6 w-[48%] align-top text-left font-normal"
                     style={{ ...BASE_TEXT_STYLE, textAlign: 'left' }}
                   >
                     {item.number
                       ? renderHangingItem(item.number, itemBody, false, BASE_TEXT_STYLE)
                       : itemBody}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[7%] text-center align-middle font-normal">
                     {item.answer === 'YA' ? '✓' : ''}
                   </td>
-                  <td className="border border-black py-1.5 px-1 w-[11%] text-center align-middle font-normal">
+                  <td className="border border-black py-1.5 px-1 w-[10%] text-center align-middle font-normal">
                     {item.answer === 'TIDAK' ? '✓' : ''}
                   </td>
+                  <td className="border border-black py-1.5 px-1 w-[8%] text-center align-middle font-normal">
+                    {item.answer === 'N/A' ? '✓' : ''}
+                  </td>
                   <td
-                    className="border border-black py-1.5 px-2 w-[28%] text-left align-top text-[11pt] font-normal"
+                    className="border border-black py-1.5 px-2 w-[27%] text-left align-top text-[11pt] font-normal"
                     style={{ ...BASE_TEXT_STYLE, fontSize: '11pt', textAlign: 'left' }}
                   >
                     {item.keterangan ?? item.tanggal ?? ''}
