@@ -52,6 +52,7 @@ export default function F4Page({
         backgroundColor: '#ffffff',
         color: '#000000',
         fontFamily: 'Arial, Helvetica, sans-serif',
+        ...(isCover ? {} : { fontWeight: 400, letterSpacing: 'normal' }),
         border: '1px solid #cbd5e1',
         boxShadow: '0 8px 30px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.15)',
       }}
@@ -59,14 +60,24 @@ export default function F4Page({
       {/* Printable page styling container */}
       <div
         className="w-full h-full flex flex-col justify-start"
-        style={{ backgroundColor: '#ffffff', color: isCover ? 'inherit' : '#000000', fontFamily: 'Arial, Helvetica, sans-serif' }}
+        style={{
+          backgroundColor: '#ffffff',
+          color: isCover ? 'inherit' : '#000000',
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          ...(isCover ? {} : { fontWeight: 400 }),
+        }}
       >
         {/* Page Main Content Area (strictly bounded by 25mm = 2.5cm margins on all 4 sides) */}
         <div
-          className={`w-full flex-1 flex flex-col justify-start text-[12pt] leading-[1.5] text-justify ${isCover ? '' : 'text-black'} ${
-            contentClassName || 'overflow-visible'
-          }`}
-          style={{ color: isCover ? 'inherit' : '#000000', fontFamily: 'Arial, Helvetica, sans-serif', lineHeight: '1.5' }}
+          className={`w-full flex-1 flex flex-col justify-start text-[12pt] leading-[1.5] text-justify ${
+            isCover ? '' : 'text-black font-normal'
+          } ${contentClassName || 'overflow-visible'}`}
+          style={{
+            color: isCover ? 'inherit' : '#000000',
+            fontFamily: 'Arial, Helvetica, sans-serif',
+            lineHeight: '1.5',
+            ...(isCover ? {} : { fontWeight: 400 }),
+          }}
         >
           {children}
         </div>

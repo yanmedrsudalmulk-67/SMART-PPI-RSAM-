@@ -80,7 +80,7 @@ function pushNarrativeBlocks(
         gapAfter: isLast ? 6 : 3,
         node: (
           <div className="flex items-start gap-2 pl-4 text-[12pt] leading-[1.5] text-justify text-black">
-            <span className="w-5 shrink-0 font-bold">{idx + 1}.</span>
+            <span className="w-5 shrink-0">{idx + 1}.</span>
             <span className="flex-1 text-justify">{item}</span>
           </div>
         ),
@@ -106,7 +106,7 @@ function pushNarrativeBlocks(
         gapAfter: isLast ? 8 : 3,
         node: (
           <div className="flex items-start gap-2 pl-4 text-[12pt] leading-[1.5] text-justify text-black">
-            <span className="w-5 shrink-0 font-bold">{idx + 1}.</span>
+            <span className="w-5 shrink-0">{idx + 1}.</span>
             <span className="flex-1 text-justify">{item}</span>
           </div>
         ),
@@ -727,7 +727,7 @@ export default function MonthlyOfficialReport({
               <tr>
                 <td className="border border-black p-1 text-center">Infeksi</td>
                 {rT1Phleb.map((r) => (
-                  <td key={r.room} className="border border-black p-1 font-semibold">{r.cases}</td>
+                  <td key={r.room} className="border border-black p-1">{r.cases}</td>
                 ))}
                 <td className="border border-black p-1 font-bold text-center">{roomBreakdown.phlebitis.totalCases}</td>
               </tr>
@@ -995,7 +995,7 @@ export default function MonthlyOfficialReport({
               <tr>
                 <td className="border border-black p-1 text-center">Kasus Phlebitis</td>
                 {chartRoomsPhlebitis.map((r) => (
-                  <td key={r.room} className="border border-black p-1 font-semibold">{r.cases}</td>
+                  <td key={r.room} className="border border-black p-1">{r.cases}</td>
                 ))}
               </tr>
               <tr>
@@ -1112,7 +1112,7 @@ export default function MonthlyOfficialReport({
               <tr>
                 <td className="border border-black p-1 text-center">Kasus ISK</td>
                 {chartRoomsIsk.map((r) => (
-                  <td key={r.room} className="border border-black p-1 font-semibold">{r.cases}</td>
+                  <td key={r.room} className="border border-black p-1">{r.cases}</td>
                 ))}
               </tr>
               <tr>
@@ -1232,7 +1232,7 @@ export default function MonthlyOfficialReport({
               <tr>
                 <td className="border border-black p-1 text-center">Infeksi Decubitus</td>
                 {chartRoomsDecubitus.map((r) => (
-                  <td key={r.room} className="border border-black p-1 font-semibold">{r.cases}</td>
+                  <td key={r.room} className="border border-black p-1">{r.cases}</td>
                 ))}
               </tr>
               <tr>
@@ -1352,7 +1352,7 @@ export default function MonthlyOfficialReport({
               <tr>
                 <td className="border border-black p-1 text-center">Infeksi VAP</td>
                 {chartRoomsVap.map((r) => (
-                  <td key={r.room} className="border border-black p-1 font-semibold">{r.cases}</td>
+                  <td key={r.room} className="border border-black p-1">{r.cases}</td>
                 ))}
               </tr>
               <tr>
@@ -1638,17 +1638,17 @@ export default function MonthlyOfficialReport({
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Opportunity</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhTotDenum}</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhTotDenum}</td>
                 </tr>
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Hand Hygiene</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhTotNum}</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhTotNum}</td>
                 </tr>
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Kepatuhannya</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhProfessions.avg}%</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{hhProfessions.avg}%</td>
                 </tr>
               </tbody>
             </table>
@@ -1713,25 +1713,25 @@ export default function MonthlyOfficialReport({
             </thead>
             <tbody>
               <tr>
-                <td className="border border-black p-1.5 font-medium text-center">Numerator</td>
+                <td className="border border-black p-1.5 text-center">Numerator</td>
                 {hhProfessions.list.map((p) => (
                   <td key={p.label} className="border border-black p-1.5 text-center">{p.num}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1.5 font-medium text-center">Denumerator</td>
+                <td className="border border-black p-1.5 text-center">Denumerator</td>
                 {hhProfessions.list.map((p) => (
                   <td key={p.label} className="border border-black p-1.5 text-center">{p.denum}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1.5 font-medium text-center">Pencapaian</td>
+                <td className="border border-black p-1.5 text-center">Pencapaian</td>
                 {hhProfessions.list.map((p) => (
                   <td key={p.label} className="border border-black p-1.5 text-center">{fmtIdNum(p.rate)}%</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1.5 font-medium text-center">Target</td>
+                <td className="border border-black p-1.5 text-center">Target</td>
                 {hhProfessions.list.map((p) => (
                   <td key={p.label} className="border border-black p-1.5 text-center">85 %</td>
                 ))}
@@ -1834,17 +1834,17 @@ export default function MonthlyOfficialReport({
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Nominator</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{apdNominator} orang</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{apdNominator} orang</td>
                 </tr>
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Denominator</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{apdDenominator} orang</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{apdDenominator} orang</td>
                 </tr>
                 <tr>
                   <td className="pr-3 py-0.5 whitespace-nowrap" style={{ width: '130px', whiteSpace: 'nowrap' }}>Kepatuhannya</td>
                   <td className="px-1 py-0.5 text-center whitespace-nowrap" style={{ width: '15px', textAlign: 'center', whiteSpace: 'nowrap' }}>:</td>
-                  <td className="pl-2 py-0.5 font-medium whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{fmtIdNum(apdVal)}%</td>
+                  <td className="pl-2 py-0.5 whitespace-nowrap" style={{ whiteSpace: 'nowrap' }}>{fmtIdNum(apdVal)}%</td>
                 </tr>
               </tbody>
             </table>
@@ -1885,7 +1885,7 @@ export default function MonthlyOfficialReport({
             </thead>
             <tbody>
               <tr>
-                <td className="border border-black p-1 font-semibold text-center">Capaian (%)</td>
+                <td className="border border-black p-1 text-center">Capaian (%)</td>
                 {apdData.full12.map((m, idx) => (
                   <td key={idx} className="border border-black p-1">
                     {m.value !== null ? `${fmtIdNum(m.value)}%` : '-'}
@@ -1893,7 +1893,7 @@ export default function MonthlyOfficialReport({
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 font-semibold text-center">Target (%)</td>
+                <td className="border border-black p-1 text-center">Target (%)</td>
                 {apdData.full12.map((m, idx) => (
                   <td key={idx} className="border border-black p-1">100%</td>
                 ))}
@@ -2163,7 +2163,7 @@ export default function MonthlyOfficialReport({
         gapAfter: idx === rtlPlans.length - 1 ? 8 : 3,
         node: (
           <div className="flex items-start gap-2 pl-4 text-[12pt] leading-[1.5] text-justify text-black">
-            <span className="w-6 shrink-0 font-bold">{idx + 1}.</span>
+            <span className="w-6 shrink-0">{idx + 1}.</span>
             <span className="flex-1 text-justify">{plan}</span>
           </div>
         ),
@@ -2220,7 +2220,7 @@ export default function MonthlyOfficialReport({
           <p className="text-right text-[12pt] mb-6">Sukabumi, {signMonthYear}</p>
           <table className="w-full border-none text-[12pt] leading-[1.4]">
             <tbody>
-              <tr className="text-center font-bold">
+              <tr className="text-center">
                 <td className="w-1/2 align-top pb-24">
                   Mengetahui,<br />
                   Ketua Tim PPI

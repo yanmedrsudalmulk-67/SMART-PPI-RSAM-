@@ -596,7 +596,7 @@ export function narrativeToFlowBlocks(
         gapAfter: isLast ? 10 : 4,
         node: (
           <div className="flex items-start gap-2 text-[12pt] leading-[1.5] text-justify text-black">
-            <span className="w-5 flex-shrink-0 font-bold">{idx + 1}.</span>
+            <span className="w-5 flex-shrink-0">{idx + 1}.</span>
             <span className="flex-1 text-justify">{item}</span>
           </div>
         ),
@@ -626,7 +626,7 @@ export function narrativeToFlowBlocks(
         gapAfter: isLast ? 14 : 4,
         node: (
           <div className="flex items-start gap-2 text-[12pt] leading-[1.5] text-justify text-black">
-            <span className="w-5 flex-shrink-0 font-bold">{idx + 1}.</span>
+            <span className="w-5 flex-shrink-0">{idx + 1}.</span>
             <span className="flex-1 text-justify">{item}</span>
           </div>
         ),

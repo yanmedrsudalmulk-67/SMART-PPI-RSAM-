@@ -1291,7 +1291,7 @@ export default function SemesterOfficialReport({
               <tbody>
                 {sData.hhProfessions.map((p) => (
                   <tr key={p.profession}>
-                    <td className="border border-black py-1 px-2 text-left font-medium">{p.profession}</td>
+                    <td className="border border-black py-1 px-2 text-left">{p.profession}</td>
                     {p.monthly.map((m, i) => (
                       <td key={i} className="border border-black py-1 px-1 whitespace-nowrap">{fmtIdNum(m.rate)}%</td>
                     ))}
@@ -1394,18 +1394,18 @@ export default function SemesterOfficialReport({
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-black py-1 px-2 text-left font-medium">Capaian Kepatuhan APD</td>
+                  <td className="border border-black py-1 px-2 text-left">Capaian Kepatuhan APD</td>
                   {sData.apdMonthly.map((m) => (
                     <td key={m.monthIndex} className="border border-black py-1 px-2 whitespace-nowrap">{fmtIdNum(m.rate)}%</td>
                   ))}
                   <td className="border border-black py-1 px-2 font-bold whitespace-nowrap">{fmtIdNum(sData.apdOverallRate)}%</td>
                 </tr>
                 <tr>
-                  <td className="border border-black py-1 px-2 text-left font-medium">Target Standar Kemenkes</td>
+                  <td className="border border-black py-1 px-2 text-left">Target Standar Kemenkes</td>
                   {semMonths.map((m) => (
                     <td key={m.monthIndex} className="border border-black py-1 px-2 whitespace-nowrap">100%</td>
                   ))}
-                  <td className="border border-black py-1 px-2 font-semibold whitespace-nowrap">100%</td>
+                  <td className="border border-black py-1 px-2 whitespace-nowrap">100%</td>
                 </tr>
               </tbody>
             </table>

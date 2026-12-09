@@ -1548,7 +1548,7 @@ export default function QuarterlyOfficialReport({
               <tbody>
                 {qData.hhProfessions.map((p) => (
                   <tr key={p.profession}>
-                    <td className="border border-black py-1 px-2 text-left font-medium">{p.profession}</td>
+                    <td className="border border-black py-1 px-2 text-left">{p.profession}</td>
                     <td className="border border-black py-1 px-1">{p.m1.opp}</td>
                     <td className="border border-black py-1 px-1">{p.m1.hh}</td>
                     <td className="border border-black py-1 px-1">{p.m1.rate}%</td>
@@ -1648,18 +1648,18 @@ export default function QuarterlyOfficialReport({
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-black py-1 px-2 text-left font-medium">Capaian Kepatuhan APD</td>
+                  <td className="border border-black py-1 px-2 text-left">Capaian Kepatuhan APD</td>
                   <td className="border border-black py-1 px-2">{fmtIdNum(qData.apdMonthly[0]?.rate ?? 100)}%</td>
                   <td className="border border-black py-1 px-2">{fmtIdNum(qData.apdMonthly[1]?.rate ?? 100)}%</td>
                   <td className="border border-black py-1 px-2">{fmtIdNum(qData.apdMonthly[2]?.rate ?? 99)}%</td>
                   <td className="border border-black py-1 px-2 font-bold">{fmtIdNum(qData.apdOverallRate)}%</td>
                 </tr>
                 <tr>
-                  <td className="border border-black py-1 px-2 text-left font-medium">Target Standar Kemenkes</td>
+                  <td className="border border-black py-1 px-2 text-left">Target Standar Kemenkes</td>
                   <td className="border border-black py-1 px-2">100%</td>
                   <td className="border border-black py-1 px-2">100%</td>
                   <td className="border border-black py-1 px-2">100%</td>
-                  <td className="border border-black py-1 px-2 font-semibold">100%</td>
+                  <td className="border border-black py-1 px-2">100%</td>
                 </tr>
               </tbody>
             </table>

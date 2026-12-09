@@ -1760,6 +1760,7 @@ export default function AutoPaginatedF4Document({
                 backgroundColor: '#ffffff',
                 color: '#000000',
                 fontFamily: 'Arial, Helvetica, sans-serif',
+                fontWeight: 400,
               }}
             >
               <div
@@ -1785,8 +1786,8 @@ export default function AutoPaginatedF4Document({
               />
               <div
                 ref={measureContainerRef}
-                className="w-full flex flex-col justify-start text-[12pt] leading-[1.5] text-justify text-black"
-                style={{ fontFamily: 'Arial, Helvetica, sans-serif', lineHeight: '1.5' }}
+                className="w-full flex flex-col justify-start text-[12pt] leading-[1.5] text-justify text-black font-normal"
+                style={{ fontFamily: 'Arial, Helvetica, sans-serif', lineHeight: '1.5', fontWeight: 400 }}
               >
                 {elementBlocks.map((b) => (
                   <div key={b.key} data-measure-block-key={b.key} className="w-full">
@@ -1868,8 +1869,8 @@ export default function AutoPaginatedF4Document({
             totalPages={showFooterTotalPages ? totalInclusivePages : undefined}
           >
             <div
-              className="w-full flex flex-col justify-start text-[12pt] leading-[1.5] text-justify text-black"
-              style={{ fontFamily: 'Arial, Helvetica, sans-serif', lineHeight: '1.5' }}
+              className="w-full flex flex-col justify-start text-[12pt] leading-[1.5] text-justify text-black font-normal"
+              style={{ fontFamily: 'Arial, Helvetica, sans-serif', lineHeight: '1.5', fontWeight: 400 }}
             >
               {items.map((item, idx) => {
                 const isLast = idx === items.length - 1;

@@ -870,7 +870,7 @@ export default function AnnualOfficialReport({
             <tbody>
               {IPAL_INLET_ROWS.map((row, idx) => (
                 <tr key={`inlet-${idx}`}>
-                  <td className="border border-black px-1 py-[1.5px] text-left font-medium truncate">
+                  <td className="border border-black px-1 py-[1.5px] text-left truncate">
                     {row.param}
                   </td>
                   {row.values.map((val, vIdx) => (
@@ -878,7 +878,7 @@ export default function AnnualOfficialReport({
                       {val}
                     </td>
                   ))}
-                  <td className="border border-black px-1 py-[1.5px] font-medium">{row.normal}</td>
+                  <td className="border border-black px-1 py-[1.5px]">{row.normal}</td>
                 </tr>
               ))}
               <tr className="font-bold bg-slate-50">
@@ -892,7 +892,7 @@ export default function AnnualOfficialReport({
               </tr>
               {IPAL_OUTLET_ROWS.map((row, idx) => (
                 <tr key={`outlet-${idx}`}>
-                  <td className="border border-black px-1 py-[1.5px] text-left font-medium truncate">
+                  <td className="border border-black px-1 py-[1.5px] text-left truncate">
                     {row.param}
                   </td>
                   {row.values.map((val, vIdx) => (
@@ -900,7 +900,7 @@ export default function AnnualOfficialReport({
                       {val}
                     </td>
                   ))}
-                  <td className="border border-black px-1 py-[1.5px] font-medium">{row.normal}</td>
+                  <td className="border border-black px-1 py-[1.5px]">{row.normal}</td>
                 </tr>
               ))}
             </tbody>
@@ -1026,15 +1026,15 @@ export default function AnnualOfficialReport({
               {/* 1. Phlebitis */}
               <tr>
                 <td rowSpan={3} className="border border-black font-bold p-1">1</td>
-                <td className="border border-black p-1 text-left font-medium">Jumlah hari terpasang infus</td>
+                <td className="border border-black p-1 text-left">Jumlah hari terpasang infus</td>
                 {phlebSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.days}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 text-left font-medium">Terjadi Phlebitis</td>
+                <td className="border border-black p-1 text-left">Terjadi Phlebitis</td>
                 {phlebSeries.monthly.map((m) => (
-                  <td key={m.monthIndex} className="border border-black p-1 font-semibold">{m.cases}</td>
+                  <td key={m.monthIndex} className="border border-black p-1">{m.cases}</td>
                 ))}
               </tr>
               <tr className="bg-slate-50 font-bold">
@@ -1047,13 +1047,13 @@ export default function AnnualOfficialReport({
               {/* 2. IDO */}
               <tr>
                 <td rowSpan={3} className="border border-black font-bold p-1">2</td>
-                <td className="border border-black p-1 text-left font-medium">Jumlah tindakan operasi</td>
+                <td className="border border-black p-1 text-left">Jumlah tindakan operasi</td>
                 {idoSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.days}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 text-left font-medium">Terjadi IDO</td>
+                <td className="border border-black p-1 text-left">Terjadi IDO</td>
                 {idoSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.cases}</td>
                 ))}
@@ -1068,13 +1068,13 @@ export default function AnnualOfficialReport({
               {/* 3. ISK */}
               <tr>
                 <td rowSpan={3} className="border border-black font-bold p-1">3</td>
-                <td className="border border-black p-1 text-left font-medium">Jumlah hari terpasang kateter urin</td>
+                <td className="border border-black p-1 text-left">Jumlah hari terpasang kateter urin</td>
                 {iskSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.days}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 text-left font-medium">Terjadi ISK</td>
+                <td className="border border-black p-1 text-left">Terjadi ISK</td>
                 {iskSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.cases}</td>
                 ))}
@@ -1089,13 +1089,13 @@ export default function AnnualOfficialReport({
               {/* 4. VAP */}
               <tr>
                 <td rowSpan={3} className="border border-black font-bold p-1">4</td>
-                <td className="border border-black p-1 text-left font-medium">Jumlah hari ventilator mekanik</td>
+                <td className="border border-black p-1 text-left">Jumlah hari ventilator mekanik</td>
                 {vapSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.days}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 text-left font-medium">Terjadi VAP</td>
+                <td className="border border-black p-1 text-left">Terjadi VAP</td>
                 {vapSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.cases}</td>
                 ))}
@@ -1110,13 +1110,13 @@ export default function AnnualOfficialReport({
               {/* 5. Decubitus */}
               <tr>
                 <td rowSpan={3} className="border border-black font-bold p-1">5</td>
-                <td className="border border-black p-1 text-left font-medium">Jumlah hari tirah baring</td>
+                <td className="border border-black p-1 text-left">Jumlah hari tirah baring</td>
                 {decubSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.days}</td>
                 ))}
               </tr>
               <tr>
-                <td className="border border-black p-1 text-left font-medium">Terjadi Decubitus</td>
+                <td className="border border-black p-1 text-left">Terjadi Decubitus</td>
                 {decubSeries.monthly.map((m) => (
                   <td key={m.monthIndex} className="border border-black p-1">{m.cases}</td>
                 ))}

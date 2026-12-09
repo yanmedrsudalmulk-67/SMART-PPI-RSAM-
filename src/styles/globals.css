@@ -143,6 +143,14 @@ img, svg {
   color: #000000 !important;
 }
 
+.official-report-sheet:not([data-is-cover="true"]),
+.official-pdf-page:not([data-is-cover="true"]),
+[data-pdf-page="true"]:not([data-is-cover="true"]),
+.f4-page:not([data-is-cover="true"]) {
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
 /* Base typography for official report paragraphs and text: Arial, 12pt, 1.5 line spacing (excluding tables & charts) */
 .official-pdf-page:not([data-is-cover="true"]) p:not(table *):not(svg *):not(.chart-caption),
 .official-pdf-page:not([data-is-cover="true"]) li:not(table *):not(svg *),
