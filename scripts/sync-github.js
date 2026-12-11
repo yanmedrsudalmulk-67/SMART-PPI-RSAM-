@@ -81,9 +81,9 @@ function acquireWatchLock() {
   return true;
 }
 
-function getPort3001Pids() {
+function getPort4000Pids() {
   try {
-    const out = execSync('netstat -aon | findstr ":3001 " | findstr "LISTENING"', {
+    const out = execSync('netstat -aon | findstr ":4000 " | findstr "LISTENING"', {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -102,12 +102,12 @@ function getPort3001Pids() {
   }
 }
 
-function stopPort3001() {
-  const pids = getPort3001Pids();
+function stopPort4000() {
+  const pids = getPort4000Pids();
   for (const pid of pids) {
     try {
       execSync(`taskkill /F /PID ${pid}`, { stdio: 'ignore' });
-      log(`Menghentikan server lama di port 3001 (PID ${pid})...`);
+      log(`Menghentikan server lama di port 4000 (PID ${pid})...`);
     } catch {}
   }
 }
@@ -129,27 +129,27 @@ function httpGetOk(url, timeoutMs = 1500) {
 async function startServerAndWarmup() {
   const nextBin = path.join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next');
   const serverOut = fs.openSync(path.join(DATA_DIR, 'server-autosync.log'), 'a');
-  const child = spawn(process.execPath, [nextBin, 'start', '-p', '3001', '-H', '0.0.0.0'], {
+  const child = spawn(process.execPath, [nextBin, 'start', '-p', '4000', '-H', '0.0.0.0'], {
     cwd: ROOT,
     detached: true,
     windowsHide: true,
     stdio: ['ignore', serverOut, serverOut],
   });
   child.unref();
-  log(`Menjalankan ulang server SMART PPI pada port 3001 (PID ${child.pid})...`);
+  log(`Menjalankan ulang server SMART PPI pada port 4000 (PID ${child.pid})...`);
 
   for (let i = 0; i < 30; i++) {
     await new Promise((r) => setTimeout(r, 500));
-    const ok = await httpGetOk('http://127.0.0.1:3001/');
+    const ok = await httpGetOk('http://127.0.0.1:4000/');
     if (ok) {
       await Promise.allSettled([
-        httpGetOk('http://127.0.0.1:3001/login', 3000),
-        httpGetOk('http://127.0.0.1:3001/dashboard', 3000),
-        httpGetOk('http://127.0.0.1:3001/dashboard/icra', 3000),
-        httpGetOk('http://127.0.0.1:3001/dashboard/klb', 3000),
-        httpGetOk('http://127.0.0.1:3001/dashboard/reports/supervisi', 3000),
+        httpGetOk('http://127.0.0.1:4000/login', 3000),
+        httpGetOk('http://127.0.0.1:4000/dashboard', 3000),
+        httpGetOk('http://127.0.0.1:4000/dashboard/icra', 3000),
+        httpGetOk('http://127.0.0.1:4000/dashboard/klb', 3000),
+        httpGetOk('http://127.0.0.1:4000/dashboard/reports/supervisi', 3000),
       ]);
-      log('Server SMART PPI port 3001 aktif & rute utama siap digunakan.');
+      log('Server SMART PPI port 4000 aktif & rute utama siap digunakan.');
       return true;
     }
   }
@@ -165,8 +165,8 @@ function mergePackageJsonSafely(beforePkgRaw, incomingPkgRaw) {
       ...incomingPkg,
       scripts: {
         ...(incomingPkg.scripts || {}),
-        dev: 'next dev -p 3001 -H 0.0.0.0',
-        start: 'next start -p 3001 -H 0.0.0.0',
+        dev: 'next dev -p 4000 -H 0.0.0.0',
+        start: 'next start -p 4000 -H 0.0.0.0',
       },
       dependencies: {
         ...(incomingPkg.dependencies || {}),
@@ -300,9 +300,9 @@ async function syncOnce({ quietWhenUpToDate = false, quickTimeoutMs = 8000 } = {
       const abs = path.join(ROOT, portFile);
       if (fs.existsSync(abs) && protectedSnapshots[portFile]) {
         const content = fs.readFileSync(abs, 'utf8');
-        if (content.includes("'3000'") && !content.includes("'3001'")) {
-          fs.writeFileSync(abs, content.replace(/'3000'/g, "'3001'"), 'utf8');
-          log(`[Proteksi] Mengembalikan port default 3001 pada ${portFile}.`);
+        if ((content.includes("'3000'") || content.includes("'3001'")) && !content.includes("'4000'")) {
+          fs.writeFileSync(abs, content.replace(/'3000'|'3001'/g, "'4000'"), 'utf8');
+          log(`[Proteksi] Mengembalikan port default 4000 pada ${portFile}.`);
           needsProtectionCommit = true;
         }
       }
@@ -330,9 +330,9 @@ async function syncOnce({ quietWhenUpToDate = false, quickTimeoutMs = 8000 } = {
       execSync('npm install --no-audit --no-fund', { cwd: ROOT, stdio: 'inherit' });
     }
 
-    const wasRunning = getPort3001Pids().length > 0;
+    const wasRunning = getPort4000Pids().length > 0;
     if (wasRunning) {
-      stopPort3001();
+      stopPort4000();
     }
 
     log('Menyusun ulang build produksi Next.js terbaru...');

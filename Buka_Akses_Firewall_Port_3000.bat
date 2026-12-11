@@ -20,7 +20,7 @@ echo ====================================================================
 echo      PENGATURAN FIREWALL - SMART PPI RSUD AL-MULK
 echo ====================================================================
 echo.
-echo Sedang mendaftarkan aturan Firewall untuk Port 3000, 3001, dan 3002 (TCP)...
+echo Sedang mendaftarkan aturan Firewall untuk Port 3000, 3001, 3002, dan 4000 (TCP)...
 
 :: Hapus rule lama jika ada, lalu buat rule baru yang mengizinkan semua profil
 netsh advfirewall firewall delete rule name="SMART PPI Server (Port 3000)" >nul 2>&1
@@ -32,10 +32,13 @@ netsh advfirewall firewall add rule name="SMART PPI Server (Port 3001)" dir=in a
 netsh advfirewall firewall delete rule name="SMART PPI Server (Port 3002)" >nul 2>&1
 netsh advfirewall firewall add rule name="SMART PPI Server (Port 3002)" dir=in action=allow protocol=TCP localport=3002 profile=any >nul 2>&1
 
+netsh advfirewall firewall delete rule name="SMART PPI Server (Port 4000)" >nul 2>&1
+netsh advfirewall firewall add rule name="SMART PPI Server (Port 4000)" dir=in action=allow protocol=TCP localport=4000 profile=any >nul 2>&1
+
 if %errorLevel% equ 0 (
     echo.
     echo ====================================================================
-    echo  [BERHASIL] Port 3000, 3001, dan 3002 telah diizinkan di Windows Firewall!
+    echo  [BERHASIL] Port 3000, 3001, 3002, dan 4000 telah diizinkan di Windows Firewall!
     echo.
     echo  Sekarang semua HP, Tablet, dan Komputer di jaringan WiFi RSUD
     echo  AL-MULK sudah bisa mengakses aplikasi SMART PPI tanpa hambatan.

@@ -2,10 +2,10 @@
 title SMART PPI - Server Lokal dan Online - RSUD AL-MULK
 cd /d "%~dp0"
 
-:: 1. FAST PATH (< 0.1 detik): Jika server lokal sudah aktif di 127.0.0.1:3001, langsung buka browser!
-curl -s -o nul --connect-timeout 1 http://127.0.0.1:3001 >nul 2>&1
+:: 1. FAST PATH (< 0.1 detik): Jika server lokal sudah aktif di 127.0.0.1:4000, langsung buka browser!
+curl -s -o nul --connect-timeout 1 http://127.0.0.1:4000 >nul 2>&1
 if %errorlevel% equ 0 (
-    start "" "http://localhost:3001"
+    start "" "http://localhost:4000"
     tasklist /FI "IMAGENAME eq cloudflared.exe" /FI "SESSION ne 0" 2>nul | find /I "cloudflared.exe" >nul 2>&1
     if errorlevel 1 start /min "Cloudflare Tunnel - SMART PPI" cmd /c "Aktifkan_Akses_Online_Cloudflare.bat"
     start /min "AutoSync GitHub - SMART PPI" cmd /c "Aktifkan_AutoSync_GitHub.bat"
@@ -31,8 +31,8 @@ if errorlevel 1 (
     echo [OK] Akses online Cloudflare sudah aktif!
 )
 
-:: Bersihkan proses lama yang menggantung di port 3001 jika ada
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":3001 " ^| findstr "LISTENING"') do (
+:: Bersihkan proses lama yang menggantung di port 4000 jika ada
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":4000 " ^| findstr "LISTENING"') do (
     taskkill /F /PID %%a >nul 2>&1
 )
 
@@ -51,8 +51,8 @@ if "%NEED_BUILD%"=="1" (
     node "node_modules\next\dist\bin\next" build
     if errorlevel 1 (
         echo [ERROR] Gagal melakukan build. Menjalankan mode dev sementara...
-        start /b "" cmd /c "for /L %%i in (1,1,45) do @(curl -s -o nul --connect-timeout 1 http://127.0.0.1:3001 && (start http://localhost:3001 & exit /b 0) || ping -n 2 127.0.0.1 >nul)"
-        node "node_modules\next\dist\bin\next" dev -p 3001 -H 0.0.0.0
+        start /b "" cmd /c "for /L %%i in (1,1,45) do @(curl -s -o nul --connect-timeout 1 http://127.0.0.1:4000 && (start http://localhost:4000 & exit /b 0) || ping -n 2 127.0.0.1 >nul)"
+        node "node_modules\next\dist\bin\next" dev -p 4000 -H 0.0.0.0
         exit /b
     )
 )
@@ -63,11 +63,11 @@ node scripts/show-wifi-info.js
 :: Aktifkan Auto-Sync GitHub di background agar update AI Studio langsung masuk otomatis
 start /min "AutoSync GitHub - SMART PPI" cmd /c "Aktifkan_AutoSync_GitHub.bat"
 
-:: Helper background: polling kesiapan 127.0.0.1:3001, buka browser instan, dan pre-warm rute utama
-start /b "" cmd /c "for /L %%i in (1,1,45) do @(curl -s -o nul --connect-timeout 1 http://127.0.0.1:3001 && (start http://localhost:3001 & curl -s -o nul http://127.0.0.1:3001/login & curl -s -o nul http://127.0.0.1:3001/dashboard & curl -s -o nul http://127.0.0.1:3001/dashboard/reports/supervisi & curl -s -o nul http://127.0.0.1:3001/dashboard/icra & curl -s -o nul http://127.0.0.1:3001/dashboard/klb & exit /b 0) || ping -n 2 127.0.0.1 >nul)"
+:: Helper background: polling kesiapan 127.0.0.1:4000, buka browser instan, dan pre-warm rute utama
+start /b "" cmd /c "for /L %%i in (1,1,45) do @(curl -s -o nul --connect-timeout 1 http://127.0.0.1:4000 && (start http://localhost:4000 & curl -s -o nul http://127.0.0.1:4000/login & curl -s -o nul http://127.0.0.1:4000/dashboard & curl -s -o nul http://127.0.0.1:4000/dashboard/icra & curl -s -o nul http://127.0.0.1:4000/dashboard/klb & exit /b 0) || ping -n 2 127.0.0.1 >nul)"
 
 :: Jalankan server Next.js mode Produksi langsung via Node (tanpa overhead wrapper npm)
 echo [4/4] Menjalankan server aplikasi...
-node "node_modules\next\dist\bin\next" start -p 3001 -H 0.0.0.0
+node "node_modules\next\dist\bin\next" start -p 4000 -H 0.0.0.0
 
 pause
